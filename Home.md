@@ -4,7 +4,7 @@
 
 ### Input events
 
-The main event loop located in common/uiEvents.bas. Checks [SCREENEVENT](http://www.freebasic.net/wiki/wikka.php?wakka=KeyPgScreenevent) every millisecond. If it gets an event, the information will be put into a `uiEvent` and a new thread of  `uiWindowEventDispatcher(event as uiEvent ptr)' is spawned.
+The main event loop located in common/uiEvents.bas. Checks [SCREENEVENT](http://www.freebasic.net/wiki/wikka.php?wakka=KeyPgScreenevent) every millisecond. If it gets an event, the information will be put into a `uiEvent` and a new thread of  `uiWindowEventDispatcher(uiEvent ptr)` is spawned.
 
 uiWindowEventDispatcher then just grabs the instance of uiWindow and calls `HandleEvent`. The window will then forward the input to the appropriate child control and change the focus if needed.
 
